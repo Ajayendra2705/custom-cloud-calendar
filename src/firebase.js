@@ -1,16 +1,15 @@
 import { initializeApp } from "firebase/app";
-// FIXED: Brought back signInWithPopup and removed redirect logic
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAf808hh5d8OtLQRohnai8eFcOVGmmOBuk",
-  authDomain: "custom-calendar-e2bd2.firebaseapp.com",
-  projectId: "custom-calendar-e2bd2",
-  storageBucket: "custom-calendar-e2bd2.firebasestorage.app",
-  messagingSenderId: "649505681408",
-  appId: "1:649505681408:web:5db43b6e335fc63e7268e5",
-  measurementId: "G-9692ML4L37"
+  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+  authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.REACT_APP_FIREBASE_APP_ID,
+  measurementId: process.env.REACT_APP_FIREBASE_MEASUREMENT_ID
 };
 
 // Initialize Firebase
