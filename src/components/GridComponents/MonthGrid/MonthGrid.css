@@ -1,0 +1,20 @@
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  /* CRITICAL: Force exactly 6 rows that stretch to share the available height equally */
+  grid-template-rows: repeat(6, 1fr); 
+  
+  /* CRITICAL: Tell the grid container to stretch and fill the remaining screen space */
+  flex: 1; 
+  
+  /* Close the outer border (DayCells handle their own right/bottom borders) */
+  border-top: 1px solid #dadce0;
+  border-left: 1px solid #dadce0;
+  
+  /* Prevent any transparency artifacts if elements overlap or drag */
+  background-color: #ffffff;
+  
+  /* Ensure the grid never overflows its container */
+  box-sizing: border-box;
+  overflow: hidden; 
+}

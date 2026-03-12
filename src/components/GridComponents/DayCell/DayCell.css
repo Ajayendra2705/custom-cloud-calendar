@@ -1,0 +1,167 @@
+/* --- MAIN CELL CONTAINER --- */
+.cell {
+  background-color: white;
+  height: 100%; 
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border-right: 1px solid #dadce0;
+  border-bottom: 1px solid #dadce0;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  overflow: hidden; 
+  position: relative; /* Crucial for z-index focus rings */
+  outline: none; /* Replaced with custom focus */
+}
+
+.cell:hover {
+  background-color: #f1f3f4;
+}
+
+.cell.faded {
+  color: #70757a;
+  background-color: #f8f9fa; 
+}
+
+/* Accessibility & Selection States */
+.cell[aria-selected="true"] {
+  background-color: #e8f0fe; 
+}
+
+.cell:focus-visible {
+  box-shadow: inset 0 0 0 2px #1a73e8; 
+  z-index: 2; /* Pops the focused cell above adjacent borders */
+}
+
+/* --- DRAG & DROP STATES --- */
+.drag-over {
+  background-color: #e8f0fe !important; 
+  box-shadow: inset 0 0 0 2px #1a73e8; 
+  z-index: 2;
+}
+
+/* --- DAY HEADER & NUMBER --- */
+.day-header {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.day-number {
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #3c4043;
+  pointer-events: none; 
+}
+
+.today-highlight {
+  background-color: #1a73e8; 
+  color: white;
+}
+
+/* --- EVENTS CONTAINER --- */
+.events-container {
+  flex: 1; 
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto; 
+  padding-right: 2px;
+}
+
+.events-container::-webkit-scrollbar {
+  width: 4px;
+}
+.events-container::-webkit-scrollbar-thumb {
+  background: #dadce0;
+  border-radius: 4px;
+}
+
+/* --- INDIVIDUAL EVENT PILLS --- */
+.event-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  min-height: 20px;
+  flex-shrink: 0; 
+  cursor: grab;
+  outline: none;
+  transition: filter 0.2s;
+}
+
+.event-pill:active {
+  cursor: grabbing;
+}
+
+/* Highlight the pill when keyboard focused */
+.event-pill:focus-visible {
+  filter: brightness(0.85);
+  box-shadow: 0 0 0 2px white, 0 0 0 4px #1a73e8;
+  z-index: 10;
+}
+
+.event-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  font-weight: 500;
+}
+
+/* --- MULTI-DAY STRETCHING --- */
+.event-pill.continued-left {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  margin-left: -4px; 
+  padding-left: 8px; 
+}
+
+.event-pill.continued-right {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  margin-right: -4px;
+  padding-right: 8px;
+}
+
+/* --- DELETE BUTTON --- */
+.delete-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 0 0 4px;
+  line-height: 1;
+  font-weight: bold;
+  opacity: 0; 
+  transition: opacity 0.2s, color 0.2s;
+  outline: none;
+}
+
+/* Show button on hover OR when navigating via keyboard */
+.event-pill:hover .delete-btn,
+.event-pill:focus-within .delete-btn {
+  opacity: 0.8;
+}
+
+.delete-btn:hover,
+.delete-btn:focus-visible {
+  opacity: 1 !important;
+  color: #ffcccc;
+}
+
+.delete-btn:focus-visible {
+  text-decoration: underline;
+}

@@ -1,0 +1,130 @@
+.mini-calendar {
+  margin-top: 24px;
+  padding: 0 8px;
+  user-select: none;
+}
+
+.mini-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-left: 8px;
+}
+
+.mini-month-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #3c4043;
+}
+
+.mini-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.mini-icon-btn {
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #5f6368;
+  transition: background-color 0.2s;
+  outline: none; /* Removed for custom focus */
+}
+
+.mini-icon-btn svg {
+  display: block;
+}
+
+.mini-icon-btn:hover {
+  background-color: #f1f3f4;
+}
+
+.mini-icon-btn:focus-visible {
+  background-color: #e8eaed;
+}
+
+.mini-days-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.mini-day-name {
+  font-size: 10px;
+  font-weight: 500;
+  color: #70757a;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 2px 0;
+}
+
+.mini-cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mini-day-number {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #3c4043;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  outline: none; /* Custom focus handles it */
+}
+
+/* Base hover state for normal days */
+.mini-cell:not(.mini-today) .mini-day-number:not(.mini-selected):hover {
+  background-color: #f1f3f4;
+}
+
+/* Accessibility focus ring */
+.mini-day-number:focus-visible {
+  box-shadow: inset 0 0 0 2px #1a73e8;
+}
+
+.mini-faded .mini-day-number {
+  color: #a0a0a0;
+}
+
+/* Today style */
+.mini-today .mini-day-number {
+  background-color: #1a73e8;
+  color: white;
+  font-weight: bold;
+}
+
+/* Highlight the currently selected date from the main dashboard */
+.mini-selected {
+  background-color: #d2e3fc; 
+  color: #1a73e8; 
+  font-weight: bold;
+}
+
+/* Slightly darken selected day on hover */
+.mini-selected:hover {
+  background-color: #c2d7fa;
+}

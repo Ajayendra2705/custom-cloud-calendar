@@ -1,0 +1,220 @@
+.sidebar {
+  width: 256px;
+  padding: 16px 8px 16px 24px;
+  box-sizing: border-box;
+  flex-shrink: 0; 
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; 
+}
+
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: #dadce0; border-radius: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+
+/* --- CREATE BUTTON --- */
+.create-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 24px;
+  padding: 8px 24px 8px 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3c4043;
+  box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  align-self: flex-start; 
+  outline: none;
+}
+
+.create-btn:hover, .create-btn:focus-visible {
+  box-shadow: 0 1px 3px 0 rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15);
+  background-color: #fafafa;
+}
+
+/* --- SECTIONS --- */
+.sidebar-section {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-section-header {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.sidebar-section-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #3c4043;
+  margin: 0;
+  padding-left: 8px;
+}
+
+/* --- PATTERNS & TEMPLATES --- */
+.add-pattern-btn {
+  background: transparent;
+  border: none;
+  color: #1a73e8;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.add-pattern-btn:hover {
+  background-color: #f1f3f4;
+}
+
+.sidebar-hint {
+  font-size: 11px;
+  color: #70757a;
+  margin: 0 0 12px 8px;
+}
+
+.patterns-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty-state-text {
+  font-size: 12px;
+  color: #70757a;
+  font-style: italic;
+  margin: 0 0 0 8px;
+}
+
+.pattern-drag-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  border: 1px solid #dadce0;
+  border-left: 4px solid #4285f4; 
+  border-radius: 4px;
+  padding: 8px 8px 8px 4px; /* Slightly tighter padding */
+  cursor: grab;
+  box-shadow: 0 1px 2px rgba(60,64,67,0.1);
+  transition: box-shadow 0.2s, background-color 0.2s;
+  overflow: hidden; /* For truncation */
+}
+
+.pattern-drag-block:hover {
+  box-shadow: 0 2px 4px rgba(60,64,67,0.2);
+  background-color: #f8f9fa;
+}
+
+.pattern-drag-block:active {
+  cursor: grabbing;
+}
+
+.pattern-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden; /* For truncation */
+}
+
+.pattern-grip {
+  color: #bdc1c6;
+  font-size: 14px;
+  user-select: none;
+}
+
+.pattern-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #3c4043;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Prevents long names from breaking layout */
+}
+
+/* NEW: Delete Template Button */
+.delete-pattern-btn {
+  background: transparent;
+  border: none;
+  color: #5f6368;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0; /* Hidden by default */
+  transition: opacity 0.2s, color 0.2s;
+  padding: 0 4px;
+}
+
+.pattern-drag-block:hover .delete-pattern-btn {
+  opacity: 0.8;
+}
+
+.delete-pattern-btn:hover {
+  opacity: 1 !important;
+  color: #d50000;
+}
+
+/* --- MY CALENDARS CHECKBOXES --- */
+.calendar-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  font-size: 14px;
+  color: #3c4043;
+  cursor: pointer;
+  border-radius: 0 16px 16px 0; 
+  transition: background-color 0.2s;
+}
+
+.calendar-checkbox-label:hover { background-color: #f1f3f4; }
+.calendar-checkbox { display: none; }
+
+.checkbox-text {
+  user-select: none;
+}
+
+.checkmark-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+/* Google-style snap animation for the checkmark */
+.calendar-checkbox:checked + .checkmark-box::after {
+  content: "✓";
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  animation: checkSnap 0.2s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+
+@keyframes checkSnap {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.calendar-checkbox + .blue-box { border: 2px solid #4285f4; background-color: transparent; }
+.calendar-checkbox:checked + .blue-box { background-color: #4285f4; border-color: #4285f4; }
+
+.calendar-checkbox + .green-box { border: 2px solid #0f9d58; background-color: transparent; }
+.calendar-checkbox:checked + .green-box { background-color: #0f9d58; border-color: #0f9d58; }
+
+.calendar-checkbox + .purple-box { border: 2px solid #8e24aa; background-color: transparent; }
+.calendar-checkbox:checked + .purple-box { background-color: #8e24aa; border-color: #8e24aa; }
